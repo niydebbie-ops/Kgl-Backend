@@ -87,7 +87,7 @@ const authMiddleware = require('../utils/authMiddleware');
 // POST: Record procurement (Managers only)
 router.post('/', authMiddleware(['Manager']), async (req, res) => {
   try {
-    console.log("Incoming procurement:", req.body); // ✅ debug log
+    console.log("Incoming procurement:", req.body); 
     const procurement = new Procurement(req.body);
     await procurement.save();
     res.status(201).json({ message: 'Procurement recorded successfully', data: procurement });

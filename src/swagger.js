@@ -23,7 +23,7 @@ const options = {
       },
     ],
   },
-  apis: ['./routes/*.js'], // ✅ corrected path
+  apis: ['./routes/*.js'], 
 };
 
 module.exports = swaggerJsdoc(options);

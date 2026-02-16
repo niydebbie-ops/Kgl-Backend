@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-console.log("✅ User.js model loaded from:", __filename); // Debug log
+console.log(" User.js model loaded from:", __filename); 
 
 const userSchema = new mongoose.Schema({
   username: { type: String, required: true },
@@ -12,27 +12,27 @@ const userSchema = new mongoose.Schema({
 
 // Hash password before saving
 userSchema.pre('save', function (next) {
-  console.log("🔥 Pre-save hook fired for:", this.email); // Debug log
+  console.log(" Pre-save hook fired for:", this.email); 
 
   const user = this;
 
   if (!user.isModified('password')) {
-    console.log("⚠️ Password not modified, skipping hash.");
+    console.log("Password not modified, skipping hash.");
     return next();
   }
 
   bcrypt.genSalt(10, (err, salt) => {
     if (err) {
-      console.error("❌ Error generating salt:", err);
+      console.error("Error generating salt:", err);
       return next(err);
     }
 
     bcrypt.hash(user.password, salt, (err, hash) => {
       if (err) {
-        console.error("❌ Error hashing password:", err);
+        console.error(" Error hashing password:", err);
         return next(err);
       }
-      console.log("✅ Password hashed successfully for:", user.email);
+      console.log("Password hashed successfully for:", user.email);
       user.password = hash;
       next();
     });

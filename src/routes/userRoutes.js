@@ -83,7 +83,7 @@ const User = require('../models/User');
 // Register new user
 router.post('/register', async (req, res) => {
   try {
-    console.log("📥 Incoming registration:", req.body);
+    console.log("Incoming registration:", req.body);
 
     const user = new User(req.body);
     await user.save();
@@ -95,7 +95,7 @@ router.post('/register', async (req, res) => {
       data: { _id, username, email, role }
     });
   } catch (error) {
-    console.error("❌ Registration error:", error);
+    console.error("Registration error:", error);
     res.status(400).json({ message: 'Error registering user', error: error.message });
   }
 });
@@ -103,14 +103,14 @@ router.post('/register', async (req, res) => {
 // Login user (temporary plain-text comparison)
 router.post('/login', async (req, res) => {
   try {
-    console.log("🔑 Login attempt:", req.body);
+    console.log(" Login attempt:", req.body);
 
     const { email, password } = req.body;
     const user = await User.findOne({ email });
 
     if (!user) return res.status(401).json({ message: 'Invalid credentials' });
 
-    // ⚠️ TEMPORARY: plain text comparison
+    //  TEMPORARY: plain text comparison
     const isMatch = user.password === password;
 
     if (!isMatch) return res.status(401).json({ message: 'Invalid credentials' });
@@ -123,7 +123,7 @@ router.post('/login', async (req, res) => {
 
     res.status(200).json({ message: 'Login successful', token });
   } catch (error) {
-    console.error("❌ Login error:", error);
+    console.error("Login error:", error);
     res.status(500).json({ message: 'Error logging in', error: error.message });
   }
 });

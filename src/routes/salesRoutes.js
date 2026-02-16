@@ -163,7 +163,7 @@ const authMiddleware = require('../utils/authMiddleware');
 // POST: Record cash sale (Sales Agents only)
 router.post('/cash', authMiddleware(['SalesAgent']), async (req, res) => {
   try {
-    console.log("Incoming cash sale:", req.body); // ✅ debug log
+    console.log("Incoming cash sale:", req.body); 
     const sale = new CashSale(req.body);
     await sale.save();
     res.status(201).json({ message: 'Cash sale recorded successfully', data: sale });
@@ -185,7 +185,7 @@ router.get('/cash', async (req, res) => {
 // POST: Record credit sale (Sales Agents only)
 router.post('/credit', authMiddleware(['SalesAgent']), async (req, res) => {
   try {
-    console.log("Incoming credit sale:", req.body); // ✅ debug log
+    console.log("Incoming credit sale:", req.body); 
     const sale = new CreditSale(req.body);
     await sale.save();
     res.status(201).json({ message: 'Credit sale recorded successfully', data: sale });
